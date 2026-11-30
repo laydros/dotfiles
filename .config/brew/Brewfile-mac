@@ -40,6 +40,7 @@ brew "steipete/tap/spogo"
 brew "syncthing", restart_service: true
 brew "colima"
 brew "docker"
+brew "forgejo-cli"
 
 brew "python@3.12"
 
@@ -56,6 +57,7 @@ brew "mas"
 
 cask "bbedit"
 cask "daisydisk"
+
 # cask "easy-move+resize"
 cask "firefox"
 cask "font-caladea"
@@ -86,6 +88,7 @@ mas "1Blocker", id: 1365531024
 mas "Acorn", id: 6737921844
 mas "Bitwarden", id: 1352778147
 mas "Drafts", id: 1435957248
+mas "LibreOffice", id: 1630474372
 mas "Numbers", id: 361304891
 mas "Pages", id: 361309726
 mas "Tailscale", id: 1475387142
@@ -99,31 +102,32 @@ unless HOST == "fender"
   # cask "alacritty"
   # cask "antinote"
   cask "alt-tab"
-  cask "autodesk-fusion"
+#  cask "autodesk-fusion"
   cask "bambu-studio"
   #cask "bartender"
   # cask "bettertouchtool"
-  cask "brave-browser"
+#  cask "brave-browser"
   cask "chatgpt"
-  cask "cmux"
+  cask "cursor-cli"
+#cask "cmux"
   cask "codexbar"
+  cask "cursor"
   cask "discord"
   cask "espanso"
   cask "ferdium"
+  cask "grok-bot"
   cask "hammerspoon"
   #cask "iterm2"
   #cask "jordanbaird-ice@beta"
   cask "kaleidoscope"
   # cask "karabiner-elements"
-  cask "libreoffice"
+#cask "libreoffice"
   # cask "librewolf"
   #cask "lm-studio"
   cask "lulu"
   # cask "maccy"
   cask "macfuse"
   #cask "makemkv"
-  # cask "netnewswire"
-  #cask "nomachine"
   cask "notion"
   # cask "onyx"
   # cask "pdf-expert"
@@ -134,19 +138,17 @@ unless HOST == "fender"
   # cask "rustdesk"
   # cask "setapp"
   cask "signal"
+  cask "slack"
   # cask "soundsource"
   cask "steam"
   cask "swiftbar"
 
+  cask "t3-code"
   # Eclipse JDK
   cask "temurin"
   # cask "tigervnc-viewer"
-  # cask "tor-browser"
-  # cask "veracrypt"
-  # cask "viscosity"
   cask "visual-studio-code"
   cask "whatcable"
-  # cask "whichspace"
   cask "xquartz"
   cask "zoom"
 
@@ -155,11 +157,8 @@ unless HOST == "fender"
   mas "Keynote", id: 361285480
   # mas "Adobe Lightroom", id: 1451544217
   # mas "Amphetamine", id: 937984704
-  # mas "AutoMounter", id: 1160435653
   # mas "Be Focused Pro", id: 961632517
   mas "Capo", id: 696977615
-  # mas "Capture", id: 6458535284
-  # mas "DeArrow", id: 6451469297
   mas "Disk Speed Test", id: 425264550
   mas "Fantastical", id: 975937182
   mas "Hidden Bar", id: 1452453066
@@ -174,9 +173,7 @@ unless HOST == "fender"
   mas "Shellcut", id: 6746333545
   mas "SponsorBlock", id: 1573461917
   mas "Tab Space", id: 1473726602
-  # mas "Telephone", id: 406825478
   mas "TestFlight", id: 899247664
-  # mas "Tuneful", id: 6739804295
   mas "UTM", id: 1538878817
   # mas "Valheim", id: 1554294918
   mas "Windows App", id: 1295203466
