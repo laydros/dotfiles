@@ -40,8 +40,6 @@
 require "socket"
 HOST = Socket.gethostname.split(".").first.downcase
 
-tap "oven-sh/bun", trusted: { formula: "bun" }
-
 # to get sftp with tab complete
 brew "OpenSSH" if OS.mac?
 brew "signify-osx" if OS.mac?
@@ -58,7 +56,6 @@ brew "bat"
 brew "bat-extras"
 # brew "block-goose-cli"
 brew "btop"
-brew "oven-sh/bun/bun"
 brew "glib"
 brew "ccusage"
 brew "chezmoi"
