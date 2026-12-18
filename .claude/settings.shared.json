@@ -27,7 +27,7 @@
   },
   "autoCompactWindow": 433000,
   "env": {
-    "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/context-bar:~/.claude/mods/quota"
+    "CLAUDE_CODE_PLUGIN_DIRS": null
   },
   "attribution": {
     "commit": "",

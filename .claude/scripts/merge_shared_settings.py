@@ -15,7 +15,9 @@ Merge rules, applied recursively:
   - objects merge key by key
   - arrays and scalars in the shared file replace the local value outright
   - keys only in the local file survive
-  - a key removed from the shared file is NOT removed locally; delete it by hand
+  - null in the shared file removes that key from the local file, and is never written
+  - a key removed from the shared file is NOT removed locally; set it to null in the
+    shared file to remove it on every machine
 
 yadm's post_clone and post_pull hooks run it. To run it by hand:
 
@@ -44,8 +46,10 @@ def merge(local, shared):
     """Return a new dict: `local` with `shared` folded in, shared winning."""
     out = copy.deepcopy(local)
     for key, value in shared.items():
-        if isinstance(value, dict) and isinstance(out.get(key), dict):
-            out[key] = merge(out[key], value)
+        if value is None:
+            out.pop(key, None)
+        elif isinstance(value, dict):
+            out[key] = merge(out[key] if isinstance(out.get(key), dict) else {}, value)
         else:
             out[key] = copy.deepcopy(value)
     return out
