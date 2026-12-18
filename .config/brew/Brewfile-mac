@@ -159,6 +159,7 @@ unless HOST == "fender"
   # mas "Amphetamine", id: 937984704
   # mas "Be Focused Pro", id: 961632517
   mas "Capo", id: 696977615
+  mas "Control Ultimate Edition", id: 6502953520
   mas "Disk Speed Test", id: 425264550
   mas "Fantastical", id: 975937182
   mas "Hidden Bar", id: 1452453066
