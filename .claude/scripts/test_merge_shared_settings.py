@@ -30,6 +30,15 @@ class MergeTests(unittest.TestCase):
     def test_shared_object_replaces_local_scalar_of_same_key(self):
         self.assertEqual(m.merge({"env": "oops"}, {"env": {"A": "1"}}), {"env": {"A": "1"}})
 
+    def test_null_in_shared_removes_the_key_locally(self):
+        local = {"env": {"LOCAL_ONLY": "1", "GONE": "old"}, "statusLine": {"type": "command"}}
+        shared = {"env": {"GONE": None}, "statusLine": None}
+        self.assertEqual(m.merge(local, shared), {"env": {"LOCAL_ONLY": "1"}})
+
+    def test_null_in_shared_is_never_written_to_local(self):
+        self.assertEqual(m.merge({}, {"env": {"GONE": None}, "other": None}), {"env": {}})
+        self.assertEqual(m.merge({"env": "oops"}, {"env": {"GONE": None, "A": "1"}}), {"env": {"A": "1"}})
+
     def test_inputs_are_not_mutated(self):
         local = {"env": {"A": "1"}}
         shared = {"env": {"B": "2"}}
