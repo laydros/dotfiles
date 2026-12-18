@@ -17,6 +17,7 @@ What this thread remembers is old. Check the live state before saying anything a
 - The pull request and issue on the repo's forge (Forgejo or GitHub): open, merged or closed, and the state of checks and review.
 - Does the problem still exist on the default branch, or has other work fixed it or made it pointless?
 - Has another thread, branch or issue taken this work over?
+- For work with no branch, such as an investigation or a setup job: is the problem still happening, and what do the logs or monitoring show since then?
 - What this work left behind: uncommitted changes, worktrees, branches, running servers, databases, watched pull requests.
 
 ## 2. Report
@@ -28,7 +29,7 @@ Plain words. No commit log and no walk through the diff.
 - **Where it stands:** what is built, the pull request or issue link, how far behind the default branch it is, checks and review.
 - **What's left:** one to three bullets.
 - **Left behind:** what a cleanup would remove.
-- **Next step:** one action or one decision, with the recommendation first.
+- **What you need to do:** if something needs Jason, explain it in a sentence or two, then give him the exact thing to act on: the command to run, the setting to change, the person to ask, or a yes-or-no question whose yes lets you do it. Recommendation first. If nothing needs him, say so and say what happens next.
 
 ## 3. Ask
 
