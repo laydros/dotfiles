@@ -314,7 +314,22 @@ cx() {
 }
 
 __is_available zoxide && eval "$(zoxide init zsh)"
-__is_available hermes && eval "$(hermes completion zsh)"
+
+# `hermes completion zsh` takes about 0.9s on every call (Hermes checks its
+# packages and loads most of itself), so its output is kept in a file and
+# rebuilt only after a Hermes update, which moves the checkout and so touches
+# .git/logs/HEAD. A plugin that adds commands is not noticed, and neither is
+# an update on a machine where Hermes is not a git checkout at that path:
+# delete the file to rebuild it.
+if __is_available hermes; then
+    hermes_completion="$XDG_CACHE_HOME/zsh/hermes-completion.zsh"
+    if [[ ! -s $hermes_completion || ~/.hermes/hermes-agent/.git/logs/HEAD -nt $hermes_completion ]]; then
+        hermes completion zsh >| "$hermes_completion.tmp" 2>/dev/null &&
+            mv -f "$hermes_completion.tmp" "$hermes_completion"
+    fi
+    [[ -r $hermes_completion ]] && source "$hermes_completion"
+    unset hermes_completion
+fi
 
 # fzf - fuzzy finder
 # Ctrl+R: Fuzzy command history search
