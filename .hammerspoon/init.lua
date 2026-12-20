@@ -120,13 +120,31 @@ local function endDrag()
   drag = nil
 end
 
+-- The window server lists windows front to back without asking any app, so
+-- only apps with a window under the pointer are asked for theirs.
+-- hs.window.orderedWindows() asks every app, and one app that has stopped
+-- answering accessibility requests holds it up for 4.5 seconds, by which
+-- time the drag is over.
 local function windowUnderMouse(mouse)
-  local _ = hs.application -- keeps hs.window.orderedWindows() happy
   local pos = hs.geometry.new(mouse)
-  return hs.fnutils.find(hs.window.orderedWindows(), function(w)
+  local appWindows = {} -- pid -> that app's windows, keyed by window id
+  for _, info in ipairs(hs.window.list()) do
+    local b = info.kCGWindowBounds
     -- A window can straddle displays; test its frame, not its main screen.
-    return w:isStandard() and not w:isFullScreen() and pos:inside(w:frame())
-  end)
+    if info.kCGWindowLayer == 0 and b
+        and pos:inside({ x = b.X, y = b.Y, w = b.Width, h = b.Height }) then
+      local pid = info.kCGWindowOwnerPID
+      if not appWindows[pid] then
+        appWindows[pid] = {}
+        local app = hs.application.applicationForPID(pid)
+        for _, w in ipairs(app and app:allWindows() or {}) do
+          appWindows[pid][w:id() or -1] = w
+        end
+      end
+      local win = appWindows[pid][info.kCGWindowNumber]
+      if win and win:isStandard() and not win:isFullScreen() then return win end
+    end
+  end
 end
 
 local function beginDrag(mode, mouse)
