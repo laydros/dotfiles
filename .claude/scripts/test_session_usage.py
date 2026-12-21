@@ -66,6 +66,23 @@ class UsageTests(unittest.TestCase):
         self.assertEqual(u["unpriced"], set())
         self.assertAlmostEqual(u["dollars"], 2.00)
 
+    def test_5_6_models_are_priced_not_flagged_as_unknown(self):
+        path = self.transcript([
+            assistant("m1", "claude-opus-5-6", {"input_tokens": 1_000_000}),
+            assistant("m2", "claude-sonnet-5-6", {"input_tokens": 1_000_000}),
+        ])
+        u = su.usage_of(path)
+        self.assertEqual(u["unpriced"], set())
+        self.assertAlmostEqual(u["dollars"], 6.00)
+
+    def test_sonnet_5_5_and_5_6_cache_reads_cost_a_twentieth_of_input(self):
+        # Published price table, read 2026-12-21: $0.10 per million for both.
+        for model in ("claude-sonnet-5-5", "claude-sonnet-5-6"):
+            path = self.transcript([
+                assistant("m1", model, {"cache_read_input_tokens": 1_000_000}),
+            ])
+            self.assertAlmostEqual(su.usage_of(path)["dollars"], 0.10, msg=model)
+
     def test_one_hour_cache_writes_cost_twice_input(self):
         path = self.transcript([
             assistant("m1", "claude-sonnet-5", {
