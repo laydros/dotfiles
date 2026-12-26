@@ -27,7 +27,8 @@
   },
   "autoCompactWindow": 433000,
   "env": {
-    "CLAUDE_CODE_PLUGIN_DIRS": null
+    "CLAUDE_CODE_PLUGIN_DIRS": null,
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5"
   },
   "attribution": {
     "commit": "",
