@@ -40,6 +40,6 @@
   },
   "syncClaudeAiSkills": false,
   "skillOverrides": {
-    "content-research-writer": "off"
+    "content-research-writer": null
   }
 }
